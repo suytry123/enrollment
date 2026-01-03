@@ -1,0 +1,15 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/enrollment
+    username: enrollment
+    password: enrollment123
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  app:
+     jwtSecret: =========================Suy==============================
+     jwtExpirationMs: 86400000
+     exposeMockOtp: true
