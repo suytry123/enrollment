@@ -1,5 +1,7 @@
 package com.university.enrollment.controller;
 
+import java.util.Map;
+
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -10,6 +12,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.university.enrollment.dto.LoginRequest;
 import com.university.enrollment.dto.OtpRequest;
+import com.university.enrollment.dto.SignupResponseDTO;
 import com.university.enrollment.dto.StudentRequestDTO;
 import com.university.enrollment.dto.VerifyOtpRequest;
 import com.university.enrollment.service.AuthService;
@@ -37,7 +40,6 @@ public class AuthController {
 //		return ResponseEntity.ok().headers(responseHeaders).build();
 //	}
 	
-	@PreAuthorize("hasAuthority('student:write')")
 	@PostMapping("/signin")
 	public ResponseEntity<?> authenticateUser(@Valid @RequestBody LoginRequest loginRequest) {
 		String jwt = authService.authenticateUser(loginRequest);
@@ -46,25 +48,34 @@ public class AuthController {
 		responseHeaders.set("Authorization", "Bearer " + jwt);
 		responseHeaders.set("Access-Control-Expose-Headers", "Authorization");
 		
-		return ResponseEntity.ok().headers(responseHeaders).build();
+		return ResponseEntity.ok().headers(responseHeaders).body(Map.of(
+	            "token", jwt,
+	            "type", "Bearer"
+	        ));
 	}
 	
-	@PreAuthorize("hasAuthority('student:write')")
 	@PostMapping("/signup")
-	public ResponseEntity<?> registerUser(@Valid @RequestBody StudentRequestDTO requestDTO) {
-		com.university.enrollment.dto.SignupResponseDTO resp = authService.createUser(requestDTO);
-		HttpHeaders responseHeaders = new HttpHeaders();
-		responseHeaders.set("Authorization", "Bearer " + resp.getToken());
-		responseHeaders.set("Access-Control-Expose-Headers", "Authorization");
-		if (resp.getOtp() != null) {
-			responseHeaders.set("X-Mock-OTP", resp.getOtp());
-		}
-		return ResponseEntity.ok().headers(responseHeaders).body(java.util.Map.of(
-			"token", resp.getToken(),
-			"expiresIn", resp.getExpiresIn(),
-			"otp", resp.getOtp()
-		));
-	}
+    public ResponseEntity<?> registerUser(@Valid @RequestBody StudentRequestDTO requestDTO) {
+        SignupResponseDTO signupResponse = authService.createUser(requestDTO);
+
+        HttpHeaders responseHeaders = new HttpHeaders();
+        responseHeaders.set("Authorization", "Bearer " + signupResponse.getToken());
+        responseHeaders.set("Access-Control-Expose-Headers", "Authorization, X-Mock-OTP");
+
+        // Include OTP if available
+        if (signupResponse.getOtp() != null) {
+            responseHeaders.set("X-Mock-OTP", signupResponse.getOtp());
+        }
+
+        // Mirror what signin returns: token + type in the body for convenience
+        return ResponseEntity.ok()
+                .headers(responseHeaders)
+                .body(Map.of(
+                        "token", signupResponse.getToken(),
+                        "type", "Bearer",
+                        "expiresIn", signupResponse.getExpiresIn(),
+                        "otp", signupResponse.getOtp()));
+    }
 
 	@PreAuthorize("hasAuthority('student:write')")
 	@PostMapping("/send-otp")

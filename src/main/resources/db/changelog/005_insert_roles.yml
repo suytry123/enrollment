@@ -1,0 +1,12 @@
+databaseChangeLog:
+  - changeSet:
+      id: 005_insert_roles
+      author: soksoytry200@gmail.com
+      changes:
+        - loadData:
+            tableName: roles
+            file: db/data/005_roles.csv
+            columns:
+              - column:
+                  name: name
+                  type: STRING

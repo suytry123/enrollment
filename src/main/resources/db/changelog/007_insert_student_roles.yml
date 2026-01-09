@@ -1,0 +1,15 @@
+databaseChangeLog:
+- changeSet:
+    id: 007_insert_student_roles
+    author: soksoytry200@gmail.com
+    changes:
+    - loadData:
+        tableName: students_roles
+        columns:
+        - column:
+            name: student_id
+            type: NUMERIC
+        - column:
+            name: role_id
+            type: NUMERIC
+        file: db/data/007_students_roles.csv

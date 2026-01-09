@@ -46,25 +46,30 @@ public class StudentServiceImpl implements StudentService{
 			throw new ApiException(HttpStatus.BAD_REQUEST, "Email is already taken!");
 		}
 		
-		Student student = studentMapper.toStudent(dto);
-		student.setEmail(dto.getEmail().trim().toLowerCase());
-		student.setPassword(passwordEncoder.encode(dto.getPassword()));
-		student.setPhoneNumber(dto.getPhoneNumber());
-		student.setEnabled(true);
-
+//		Student student = studentMapper.toStudent(dto);
+//		student.setEmail(dto.getEmail().trim().toLowerCase());
+//		student.setPassword(passwordEncoder.encode(dto.getPassword()));
+//		student.setPhoneNumber(dto.getPhoneNumber());
+//		student.setEnabled(true);
+		Student student = new Student(
+			    dto.getEmail(),
+			    passwordEncoder.encode(dto.getPassword()),
+			    dto.getFullName(),
+			    dto.getPhoneNumber()
+			);
 		
 		Set<Role> roles = new HashSet<>();
 
 		// always assign base STUDENT role (roles from request not available in DTO currently)
 		Role userRole = roleRepository.findByName(RoleEnum.STUDENT.name())
 				.orElseThrow(() -> new ApiException(HttpStatus.BAD_REQUEST, "Role is not found!"));
-		roles.add(userRole);
-
-		student.setRoles(roles);
-		studentRepository.save(student);
-		Set<String> authorities = roles.stream()
-		    .map(Role::getName)
-		    .collect(Collectors.toSet());
+		student.getRoles().add(userRole);
+//		roles.add(userRole);
+//
+//		student.setRoles(roles);
+//		Set<String> authorities = roles.stream()
+//		    .map(Role::getName)
+//		    .collect(Collectors.toSet());
 
 		Student save = studentRepository.save(student);
 		return studentMapper.toStudentDTO(save);
@@ -76,9 +81,13 @@ public class StudentServiceImpl implements StudentService{
 		Student student = studentRepository.findByEmail(username)
 			.orElseThrow(() -> new ResourceNotFoundException("Student", username));
 
-		AuthUser authUser = AuthUser.builder().username(student.getEmail()).password(student.getPassword())
-				.authorities(getAuthorities(student.getRoles())).accountNonExpired(student.isAccountNonExpired())
-				.accountNonLocked(student.isAccountNonLocked()).credentialsNonExpired(student.isCredentialsNonExpired())
+		AuthUser authUser = AuthUser.builder().
+				username(student.getEmail())
+				.password(student.getPassword())
+				.authorities(getAuthorities(student.getRoles()))
+				.accountNonExpired(student.isAccountNonExpired())
+				.accountNonLocked(student.isAccountNonLocked())
+				.credentialsNonExpired(student.isCredentialsNonExpired())
 				.enabled(student.isEnabled()).build();
 		return Optional.ofNullable(authUser);
 	}

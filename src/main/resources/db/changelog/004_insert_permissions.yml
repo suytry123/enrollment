@@ -1,0 +1,12 @@
+databaseChangeLog:
+  - changeSet:
+      id: 004_insert_permissions
+      author: soksoytry200@gmail.com
+      changes:
+        - loadData:
+            tableName: permissions
+            file: db/data/004_permissions.csv
+            columns:
+              - column:
+                  name: name
+                  type: STRING

@@ -1,0 +1,42 @@
+databaseChangeLog:
+  - changeSet:
+      id: 002_insert_student
+      author: soksoytry200@gmail.com
+      changes:
+        - loadData:
+            tableName: students
+            file: db/data/002_students.csv
+            columns:
+              - column:
+                  name: student_id
+                  type: NUMERIC
+              - column:
+                  name: student_name
+                  type: STRING
+              - column:
+                  name: student_email
+                  type: STRING
+              - column:
+                  name: student_password
+                  type: STRING
+              - column:
+                  name: phoneNumber
+                  type: STRING
+              - column:
+                  name: is_verified
+                  type: BOOLEAN
+              - column:
+                  name: is_stop_active
+                  type: BOOLEAN
+              - column:
+                  name: account_non_expired
+                  type: BOOLEAN
+              - column:
+                  name: account_non_locked
+                  type: BOOLEAN
+              - column:
+                  name: credentials_non_expired
+                  type: BOOLEAN
+              - column:
+                  name: enabled
+                  type: BOOLEAN

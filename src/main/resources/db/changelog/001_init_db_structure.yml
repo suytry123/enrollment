@@ -1,0 +1,313 @@
+databaseChangeLog:
+- changeSet:
+    id: 001_init_db_structure
+    author: soksoytry200@gmail.com
+    changes:
+
+    - createTable:
+        tableName: students
+        columns:
+        - column:
+            name: student_id
+            type: BIGINT
+            autoIncrement: true
+            constraints:
+              primaryKey: true
+              nullable: false
+        - column:
+            name: student_name
+            type: VARCHAR(255)
+        - column:
+            name: student_email
+            type: VARCHAR(255)
+            constraints:
+              nullable: false
+              unique: true
+        - column:
+            name: student_password
+            type: VARCHAR(255)
+            constraints:
+              nullable: false
+        - column:
+            name: phone_number
+            type: VARCHAR(50)
+        - column:
+            name: is_verified
+            type: BOOLEAN
+            defaultValueBoolean: false
+        - column:
+            name: is_stop_active
+            type: BOOLEAN
+            defaultValueBoolean: false
+        - column:
+            name: account_non_expired
+            type: BOOLEAN
+            defaultValueBoolean: true
+        - column:
+            name: account_non_locked
+            type: BOOLEAN
+            defaultValueBoolean: true
+        - column:
+            name: credentials_non_expired
+            type: BOOLEAN
+            defaultValueBoolean: true
+        - column:
+            name: enabled
+            type: BOOLEAN
+            defaultValueBoolean: true
+
+    - createTable:
+        tableName: personal_informations
+        columns:
+        - column:
+            name: id
+            type: BIGINT
+            autoIncrement: true
+            constraints:
+              primaryKey: true
+              nullable: false
+        - column:
+            name: student_id
+            type: BIGINT
+            constraints:
+              nullable: false
+              unique: true
+              foreignKeyName: fk_personal_info_student
+              references: students(student_id)
+        - column:
+            name: first_name
+            type: VARCHAR(255)
+        - column:
+            name: last_name
+            type: VARCHAR(255)
+        - column:
+            name: gender
+            type: VARCHAR(30)
+        - column:
+            name: phone_number
+            type: VARCHAR(50)
+        - column:
+            name: date_of_birth
+            type: DATE
+        - column:
+            name: place_of_birth
+            type: VARCHAR(255)
+        - column:
+            name: nationality
+            type: VARCHAR(255)
+        - column:
+            name: current_address
+            type: VARCHAR(255)
+        - column:
+            name: photo
+            type: VARCHAR(512)
+
+    - createTable:
+        tableName: guardians
+        columns:
+        - column:
+            name: id
+            type: BIGINT
+            autoIncrement: true
+            constraints:
+              primaryKey: true
+              nullable: false
+        - column:
+            name: student_id
+            type: BIGINT
+            constraints:
+              nullable: false
+              foreignKeyName: fk_guardian_student
+              references: students(student_id)
+        - column:
+            name: name
+            type: VARCHAR(255)
+            constraints:
+              nullable: false
+        - column:
+            name: relationship
+            type: VARCHAR(50)
+        - column:
+            name: occupation
+            type: VARCHAR(255)
+        - column:
+            name: address
+            type: VARCHAR(255)
+        - column:
+            name: date_of_birth
+            type: DATE
+        - column:
+            name: phone_number
+            type: VARCHAR(50)
+            constraints:
+              nullable: false
+        - column:
+            name: is_stop_active
+            type: BOOLEAN
+            defaultValueBoolean: false
+
+    - createTable:
+        tableName: high_school_qualifications
+        columns:
+        - column:
+            name: id
+            type: BIGINT
+            autoIncrement: true
+            constraints:
+              primaryKey: true
+              nullable: false
+        - column:
+            name: student_id
+            type: BIGINT
+            constraints:
+              nullable: false
+              foreignKeyName: fk_hs_qualification_student
+              references: students(student_id)
+        - column:
+            name: school_name
+            type: VARCHAR(255)
+            constraints:
+              nullable: false
+        - column:
+            name: graduation_year
+            type: INT
+            constraints:
+              nullable: false
+        - column:
+            name: major
+            type: VARCHAR(50)
+            constraints:
+              nullable: false
+        - column:
+            name: certification_file
+            type: VARCHAR(512)
+        - column:
+            name: is_valid
+            type: BOOLEAN
+            defaultValueBoolean: true
+
+    - createTable:
+        tableName: enrollment_application
+        columns:
+        - column:
+            name: id
+            type: BIGINT
+            autoIncrement: true
+            constraints:
+              primaryKey: true
+              nullable: false
+        - column:
+            name: student_id
+            type: BIGINT
+            constraints:
+              nullable: false
+              unique: true
+              foreignKeyName: fk_application_student
+              references: students(student_id)
+        - column:
+            name: faculty
+            type: VARCHAR(255)
+            constraints:
+              nullable: false
+        - column:
+            name: department
+            type: VARCHAR(255)
+            constraints:
+              nullable: false
+        - column:
+            name: study_shift
+            type: VARCHAR(50)
+        - column:
+            name: is_confirmed
+            type: BOOLEAN
+            constraints:
+              nullable: false
+        - column:
+            name: status
+            type: VARCHAR(50)
+            constraints:
+              nullable: false
+        - column:
+            name: submitted_at
+            type: TIMESTAMP
+            defaultValueComputed: CURRENT_TIMESTAMP
+            constraints:
+              nullable: false
+
+    - createTable:
+        tableName: permissions
+        columns:
+        - column:
+            name: permission_id
+            type: BIGINT
+            autoIncrement: true
+            constraints:
+              primaryKey: true
+              nullable: false
+        - column:
+            name: name
+            type: VARCHAR(255)
+            constraints:
+              nullable: false
+
+    - createTable:
+        tableName: roles
+        columns:
+        - column:
+            name: role_id
+            type: BIGINT
+            autoIncrement: true
+            constraints:
+              primaryKey: true
+              nullable: false
+        - column:
+            name: name
+            type: VARCHAR(255)
+            constraints:
+              nullable: false
+
+    - createTable:
+        tableName: students_roles
+        columns:
+        - column:
+            name: student_id
+            type: BIGINT
+            constraints:
+              nullable: false
+              foreignKeyName: fk_students_roles_student
+              references: students(student_id)
+        - column:
+            name: role_id
+            type: BIGINT
+            constraints:
+              nullable: false
+              foreignKeyName: fk_students_roles_role
+              references: roles(role_id)
+
+    - addPrimaryKey:
+        tableName: students_roles
+        columnNames: student_id, role_id
+        constraintName: pk_students_roles
+
+    - createTable:
+        tableName: roles_permissions
+        columns:
+        - column:
+            name: role_id
+            type: BIGINT
+            constraints:
+              nullable: false
+              foreignKeyName: fk_roles_permissions_role
+              references: roles(role_id)
+        - column:
+            name: permission_id
+            type: BIGINT
+            constraints:
+              nullable: false
+              foreignKeyName: fk_roles_permissions_permission
+              references: permissions(permission_id)
+
+    - addPrimaryKey:
+        tableName: roles_permissions
+        columnNames: role_id, permission_id
+        constraintName: pk_roles_permissions

@@ -1,0 +1,52 @@
+databaseChangeLog:
+  - changeSet:
+      id: 003_insert_personal_Info
+      author: soksoytry200@gmail.com
+      changes:
+        - loadData:
+            tableName: personal_informations
+            file: db/data/003_personal_informations.csv
+            columns:
+              - column:
+                  name: id
+                  type: NUMERIC
+                  constraints:
+                    nullable: false
+              - column:
+                  name: student_id
+                  type: NUMERIC
+                  constraints:
+                    nullable: false
+              - column:
+                  name: first_name
+                  type: STRING
+                  constraints:
+                    nullable: false
+              - column:
+                  name: last_name
+                  type: STRING
+                  constraints:
+                    nullable: false
+              - column:
+                  name: gender
+                  type: STRING
+                  constraints:
+                    nullable: false
+              - column:
+                  name: phone_number
+                  type: STRING
+              - column:
+                  name: date_of_birth
+                  type: DATE
+              - column:
+                  name: place_of_birth
+                  type: STRING
+              - column:
+                  name: nationality
+                  type: STRING
+              - column:
+                  name: current_address
+                  type: STRING
+              - column:
+                  name: photo
+                  type: STRING

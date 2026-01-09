@@ -1,0 +1,4 @@
+student_name,student_email,student_password,phone_number,is_verified,is_stop_active,account_non_expired,account_non_locked,credentials_non_expired,enabled
+"vorleak","vorleak@example.com","$2a$10$dj3KFw.MJikki4rgaMLfhu4K1hvQFUUEbYlrrPY/LwWo7gQBymKry","0128382732",true,false,true,true,true,true
+"vanna","vanna@example.com","$2a$10$rwLFnBC3JnqzAQExuhD4Q.zb1.NHDiAiReJ4wIR3pMG1HJalmE4dC","0967232882",true,false,true,true,true,true
+

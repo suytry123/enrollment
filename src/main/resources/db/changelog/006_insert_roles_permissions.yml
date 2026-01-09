@@ -1,0 +1,15 @@
+databaseChangeLog:
+  - changeSet:
+      id: 006_insert_roles_permissions
+      author: soksoytry200@gmail.com
+      changes:
+        - loadData:
+            tableName: roles_permissions
+            file: db/data/006_roles_permissions.csv
+            columns:
+              - column:
+                  name: student_id
+                  type: NUMERIC
+              - column:
+                  name: role_id
+                  type: NUMERIC

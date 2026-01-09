@@ -1,5 +1,6 @@
 package com.university.enrollment.entity;
 
+import java.util.HashSet;
 import java.util.Set;
 
 import jakarta.persistence.Column;
@@ -11,7 +12,9 @@ import jakarta.persistence.Id;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.Table;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
+@NoArgsConstructor
 @Data
 @Entity
 @Table(name = "students")
@@ -38,10 +41,25 @@ public class Student {
 	private Boolean isStopActive = false;
 	
 	@ManyToMany(fetch = FetchType.EAGER)
-	private Set<Role> roles;
+	private Set<Role> roles = new HashSet<>();
 	
-	private boolean accountNonExpired;
-	private boolean accountNonLocked;
-	private boolean credentialsNonExpired;
-	private boolean enabled;
+	private boolean accountNonExpired = true;
+	private boolean accountNonLocked = true;
+	private boolean credentialsNonExpired = true;
+	private boolean enabled = true;
+	
+	public Student(String email, String password, String name, String phoneNumber) {
+	    this.email = email;
+	    this.password = password;
+	    this.name = name != null ? name : "";
+	    this.phoneNumber = phoneNumber != null ? phoneNumber : "";
+	    this.accountNonExpired = true;
+	    this.accountNonLocked = true;
+	    this.credentialsNonExpired = true;
+	    this.enabled = true;
+	    this.roles = new HashSet<>();
+	    this.isVerified = false;
+	    this.isStopActive = false;
+	}
+
 }
