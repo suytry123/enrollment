@@ -37,13 +37,16 @@ public class EnrollmentApplication {
 	 private String department;
 	
 	@Enumerated(EnumType.STRING)
+	@Column(name = "study_shift")
 	 private StudyShift studyShift;
 	
-	@Column(nullable = false)
+	@Column(name = "is_confirmed", nullable = false)
 	 private Boolean isConfirmed;
 	
 	 @Enumerated(EnumType.STRING)
 	 @Column(nullable = false)
 	 private ApplicationStatus status = ApplicationStatus.PENDING;
+	 
+	 @Column(name = "submitted_at")
 	 private LocalDateTime submittedAt;
 }

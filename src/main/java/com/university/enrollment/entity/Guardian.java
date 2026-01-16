@@ -38,10 +38,12 @@ public class Guardian {
 	
 	private String address;
 	
+	@Column(name = "date_of_birth")
 	private LocalDate dateOfBirth;
 	
-	@Column(nullable = false)
+	@Column(name = "phone_number", nullable = false)
 	private String phoneNumber;
 	
+	@Column(name = "is_stop_active")
 	private Boolean isStopActive = false;
 }

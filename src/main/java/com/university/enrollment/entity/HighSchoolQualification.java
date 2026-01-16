@@ -26,18 +26,19 @@ public class HighSchoolQualification {
 	@JoinColumn(name = "student_id", nullable = false)
 	private Student student;
 	
-	@Column(nullable = false)
+	@Column(name = "school_name", nullable = false)
 	private String schoolName;
 	
-	@Column(nullable = false)
+	@Column(name = "graduation_year", nullable = false)
 	private Integer graduationYear;
 	
 	@Enumerated(EnumType.STRING)
 	@Column(nullable = false)
 	private HighSchoolMajor major;
 	
-	@Column(nullable = true)
+	@Column(name = "certification_file", nullable = true)
 	private String certificationFile;
 	
+	@Column(name = "is_valid")
 	private Boolean isValid = true;
 }
