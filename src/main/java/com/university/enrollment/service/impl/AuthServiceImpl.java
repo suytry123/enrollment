@@ -13,6 +13,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 import com.university.enrollment.config.AppProperties;
+import com.university.enrollment.dto.AuthResponse;
 import com.university.enrollment.dto.LoginRequest;
 import com.university.enrollment.dto.SignupResponseDTO;
 import com.university.enrollment.dto.StudentRequestDTO;
@@ -75,12 +76,12 @@ public class AuthServiceImpl implements AuthService{
 		SignupResponseDTO resp = new SignupResponseDTO();
 		resp.setToken(jwt);
 		resp.setExpiresIn((long) appProperties.getJwtExpirationMs());
-		resp.setOtp(otp);
+		//resp.setOtp(otp);
 		return resp;
 	}
 
 	@Override
-	public String authenticateUser(LoginRequest loginRequest) {
+	public AuthResponse authenticateUser(LoginRequest loginRequest) {
 		if (loginRequest == null || loginRequest.getEmail() == null || loginRequest.getEmail().isBlank()) {
 			throw new ApiException(HttpStatus.BAD_REQUEST, "Email is required");
 		}
@@ -94,9 +95,16 @@ public class AuthServiceImpl implements AuthService{
 		List<String> authorities = userPrincipal.getAuthorities().stream()
 			    .map(grantedAuthority -> grantedAuthority.getAuthority())
 			    .collect(Collectors.toList());
+		
+		String jwt = jwtUtils.generateJwtToken(
+			      userPrincipal.getUsername(),
+			      authorities
+		);
+		
+		return new AuthResponse(jwt, userPrincipal.getId());
 
 		// Pass username (email) and authorities to JWT generator
-		return jwtUtils.generateJwtToken(userPrincipal.getUsername(), authorities);
+		//return jwtUtils.generateJwtToken(userPrincipal.getUsername(), authorities);
 	}
 	
 }

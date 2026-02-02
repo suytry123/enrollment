@@ -7,6 +7,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.university.enrollment.config.AppProperties;
+import com.university.enrollment.dto.AuthResponse;
 import com.university.enrollment.dto.LoginRequest;
 import com.university.enrollment.dto.SignupResponseDTO;
 import com.university.enrollment.dto.StudentRequestDTO;
@@ -14,13 +16,16 @@ import com.university.enrollment.service.AuthService;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 
+@Slf4j
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/api/auth")
 public class AuthController {
 	
 	private final AuthService authService;
+	private final AppProperties appProperties;
 //	private final OtpService otpService;
 //	private final StudentService studentService;
 	
@@ -35,13 +40,18 @@ public class AuthController {
 	
 	@PostMapping("/signin")
 	public ResponseEntity<?> authenticateUser(@Valid @RequestBody LoginRequest loginRequest) {
-		String jwt = authService.authenticateUser(loginRequest);
+		AuthResponse jwt = authService.authenticateUser(loginRequest);
+		
+		SignupResponseDTO resp = new SignupResponseDTO();
+		resp.setToken(jwt.getToken());
+		resp.setExpiresIn((long) appProperties.getJwtExpirationMs());
+	    resp.setStudent_id(jwt.getStudentId());
 		
 		HttpHeaders responseHeaders = new HttpHeaders();
-		responseHeaders.set("Authorization", "Bearer " + jwt);
+		responseHeaders.set("Authorization", "Bearer " + jwt.getToken());
 		responseHeaders.set("Access-Control-Expose-Headers", "Authorization");
 		
-		return ResponseEntity.ok().headers(responseHeaders).build();
+		return ResponseEntity.ok().headers(responseHeaders).body(resp);
 	}
 	
 	@PostMapping("/signup")
@@ -58,7 +68,7 @@ public class AuthController {
 //        }
 
         // Mirror what signin returns: token + type in the body for convenience
-        return ResponseEntity.ok().headers(responseHeaders).build();
+        return ResponseEntity.ok().headers(responseHeaders).body(signupResponse);
 	}
 
 //	@PreAuthorize("hasAuthority('student:write')")

@@ -17,11 +17,13 @@ import com.university.enrollment.dto.StudentInformationRequest;
 import com.university.enrollment.dto.StudentInformationResponse;
 import com.university.enrollment.service.PersonalInfoService;
 
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 
 @RestController
 @RequestMapping("/api/informations")
 @RequiredArgsConstructor
+@Transactional
 public class PersonalInfoController {
 	private final PersonalInfoService personalInfoService;
 	

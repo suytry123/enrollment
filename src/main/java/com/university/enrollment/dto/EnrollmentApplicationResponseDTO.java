@@ -17,4 +17,5 @@ public class EnrollmentApplicationResponseDTO {
     private Boolean isConfirmed;
     private ApplicationStatus status;
     private LocalDateTime submittedAt;
+    private LocalDateTime updatedAt;
 }

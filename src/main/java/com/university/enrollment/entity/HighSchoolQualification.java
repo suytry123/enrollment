@@ -16,7 +16,7 @@ import lombok.Data;
 
 @Data
 @Entity
-@Table(name = "high_shcool_qualifications")
+@Table(name = "high_school_qualifications")
 public class HighSchoolQualification {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -38,7 +38,5 @@ public class HighSchoolQualification {
 	
 	@Column(name = "certification_file", nullable = true)
 	private String certificationFile;
-	
-	@Column(name = "is_valid")
-	private Boolean isValid = true;
+
 }

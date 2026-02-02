@@ -12,6 +12,13 @@ spring:
   web:
     resources:
       add-mappings: true
+  server:
+    port: 8080
+    address: 0.0.0.0
+
+jackson:
+  serialization:
+    write-dates-as-timestamps: false
 
   liquibase:
     enabled: true

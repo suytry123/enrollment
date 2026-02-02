@@ -14,6 +14,7 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor
 @Builder
 public class AuthUser implements UserDetails{
+	private Long studentId;
 	private String username;
 	private String password;
 	private Set<? extends GrantedAuthority> authorities;
@@ -21,6 +22,10 @@ public class AuthUser implements UserDetails{
 	private boolean accountNonLocked;
 	private boolean credentialsNonExpired;
 	private boolean enabled;
+	
+	 public Long getId() {
+	        return studentId;
+	 }
 
 	@Override
 	public Collection<? extends GrantedAuthority> getAuthorities() {

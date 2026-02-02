@@ -181,11 +181,6 @@ databaseChangeLog:
         - column:
             name: certification_file
             type: VARCHAR(512)
-        - column:
-            name: is_valid
-            type: BOOLEAN
-            defaultValueBoolean: true
-
     - createTable:
         tableName: enrollment_application
         columns:
@@ -218,11 +213,6 @@ databaseChangeLog:
             name: study_shift
             type: VARCHAR(50)
         - column:
-            name: is_confirmed
-            type: BOOLEAN
-            constraints:
-              nullable: false
-        - column:
             name: status
             type: VARCHAR(50)
             constraints:
@@ -233,6 +223,11 @@ databaseChangeLog:
             defaultValueComputed: CURRENT_TIMESTAMP
             constraints:
               nullable: false
+        - column:
+            name: updated_at
+            type: TIMESTAMP
+            constraints:
+              nullable: true
 
     - createTable:
         tableName: permissions

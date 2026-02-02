@@ -1,7 +1,5 @@
 package com.university.enrollment.service.impl;
 
-import java.time.LocalDateTime;
-
 import org.springframework.stereotype.Service;
 
 import com.university.enrollment.dto.EnrollmentApplicationRequestDTO;
@@ -20,60 +18,58 @@ import lombok.RequiredArgsConstructor;
 @RequiredArgsConstructor
 public class EnrollmentApplicationServiceImpl implements EnrollmentApplicationService {
 
-    private final EnrollmentApplicationRepository repository;
-    private final StudentRepository studentRepository;
-    private final EnrollmentApplicationMapper mapper;
+	private final EnrollmentApplicationRepository repository;
+	private final StudentRepository studentRepository;
+	private final EnrollmentApplicationMapper mapper;
 
-    @Override
-    public EnrollmentApplicationResponseDTO createApplication(EnrollmentApplicationRequestDTO dto) {
-        Student student = studentRepository.findById(dto.getStudentId())
-                .orElseThrow(() -> new RuntimeException("Student not found"));
+	@Override
+	public EnrollmentApplicationResponseDTO createApplication(EnrollmentApplicationRequestDTO dto) {
+		Student student = studentRepository.findById(dto.getStudentId())
+				.orElseThrow(() -> new RuntimeException("Student not found"));
 
-        EnrollmentApplication entity = new EnrollmentApplication();
-        mapper.toEntity(dto, entity);
-        entity.setStudent(student);
-        entity.setStatus(ApplicationStatus.PENDING);
+		EnrollmentApplication entity = new EnrollmentApplication();
+		mapper.toEntity(dto, entity);
+		entity.setStudent(student);
+		entity.setStatus(ApplicationStatus.DRAFT);
 
-        EnrollmentApplication saved = repository.save(entity);
-        return mapper.toDto(saved);
-    }
+		EnrollmentApplication saved = repository.save(entity);
+		return mapper.toDto(saved);
+	}
 
-    @Override
-    public EnrollmentApplicationResponseDTO updateApplication(Long applicationId, EnrollmentApplicationRequestDTO dto) {
-        EnrollmentApplication entity = repository.findById(applicationId)
-                .orElseThrow(() -> new RuntimeException("Application not found"));
+	@Override
+	public EnrollmentApplicationResponseDTO updateApplication(Long applicationId, EnrollmentApplicationRequestDTO dto) {
+		EnrollmentApplication entity = repository.findById(applicationId)
+				.orElseThrow(() -> new RuntimeException("Application not found"));
 
-        if (entity.getStatus() == ApplicationStatus.APPROVED) {
-            throw new RuntimeException("Cannot edit an approved application");
-        }
+		if (entity.getStatus() != ApplicationStatus.DRAFT) {
+			throw new RuntimeException("Only draft applications can be edited");
+		}
 
-        mapper.toEntity(dto, entity);
-        EnrollmentApplication saved = repository.save(entity);
-        return mapper.toDto(saved);
-    }
+		mapper.toEntity(dto, entity);
+		EnrollmentApplication saved = repository.save(entity);
+		return mapper.toDto(saved);
+	}
 
-    @Override
-    public EnrollmentApplicationResponseDTO submitApplication(Long applicationId) {
-        EnrollmentApplication entity = repository.findById(applicationId)
-                .orElseThrow(() -> new RuntimeException("Application not found"));
+	@Override
+	public EnrollmentApplicationResponseDTO submitApplication(Long applicationId) {
+		EnrollmentApplication entity = repository.findById(applicationId)
+				.orElseThrow(() -> new RuntimeException("Application not found"));
 
-        if (!Boolean.TRUE.equals(entity.getIsConfirmed())) {
-            throw new RuntimeException("Cannot submit without confirmation");
-        }
+		if (entity.getStatus() != ApplicationStatus.DRAFT) {
+			throw new RuntimeException("Only draft applications can be submitted");
+		}
 
-        entity.setStatus(ApplicationStatus.PENDING);
-        entity.setSubmittedAt(LocalDateTime.now());
+		entity.setStatus(ApplicationStatus.PENDING);
 
-        EnrollmentApplication saved = repository.save(entity);
-        return mapper.toDto(saved);
-    }
+		EnrollmentApplication saved = repository.save(entity);
+		return mapper.toDto(saved);
+	}
 
-    @Override
-    public EnrollmentApplicationResponseDTO getApplicationByStudent(Long studentId) {
-        EnrollmentApplication entity = repository.findByStudentId(studentId)
-                .orElseThrow(() -> new RuntimeException("Application not found"));
+	@Override
+	public EnrollmentApplicationResponseDTO getApplicationByStudent(Long studentId) {
+		EnrollmentApplication entity = repository.findByStudentId(studentId)
+				.orElseThrow(() -> new RuntimeException("Application not found"));
 
-        return mapper.toDto(entity);
-    }
+		return mapper.toDto(entity);
+	}
 }
-

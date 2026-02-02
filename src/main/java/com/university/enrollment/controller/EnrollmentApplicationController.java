@@ -15,10 +15,12 @@ import com.university.enrollment.dto.EnrollmentApplicationRequestDTO;
 import com.university.enrollment.dto.EnrollmentApplicationResponseDTO;
 import com.university.enrollment.service.EnrollmentApplicationService;
 
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 
 @RequiredArgsConstructor
 @RestController
+@Transactional
 @RequestMapping("/api/students/{studentId}/applications")
 public class EnrollmentApplicationController {
 

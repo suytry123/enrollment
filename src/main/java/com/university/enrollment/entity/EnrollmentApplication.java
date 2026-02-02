@@ -1,7 +1,5 @@
 package com.university.enrollment.entity;
 
-import java.time.LocalDateTime;
-
 import com.university.enrollment.entity_enum.ApplicationStatus;
 import com.university.enrollment.entity_enum.StudyShift;
 
@@ -20,7 +18,7 @@ import lombok.Data;
 @Data
 @Entity
 @Table(name = "enrollment_application")
-public class EnrollmentApplication {
+public class EnrollmentApplication extends AuditEntity{
 	
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -40,13 +38,8 @@ public class EnrollmentApplication {
 	@Column(name = "study_shift")
 	 private StudyShift studyShift;
 	
-	@Column(name = "is_confirmed", nullable = false)
-	 private Boolean isConfirmed;
-	
 	 @Enumerated(EnumType.STRING)
 	 @Column(nullable = false)
 	 private ApplicationStatus status = ApplicationStatus.PENDING;
 	 
-	 @Column(name = "submitted_at")
-	 private LocalDateTime submittedAt;
 }

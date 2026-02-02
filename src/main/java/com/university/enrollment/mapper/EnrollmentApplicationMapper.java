@@ -11,9 +11,8 @@ import com.university.enrollment.entity.EnrollmentApplication;
 @Mapper(componentModel = "spring")
 public interface EnrollmentApplicationMapper {
 
-	 EnrollmentApplication toEntity(EnrollmentApplicationRequestDTO dto, @MappingTarget EnrollmentApplication entity);
+	EnrollmentApplication toEntity(EnrollmentApplicationRequestDTO dto, @MappingTarget EnrollmentApplication entity);
 
-	   
-	    @Mapping(target = "studentId", expression = "java(entity.getStudent().getId())")
-	    EnrollmentApplicationResponseDTO toDto(EnrollmentApplication entity);
+	@Mapping(target = "studentId", expression = "java(entity.getStudent().getId())")
+	EnrollmentApplicationResponseDTO toDto(EnrollmentApplication entity);
 }

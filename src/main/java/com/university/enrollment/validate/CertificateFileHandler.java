@@ -52,7 +52,9 @@ public class CertificateFileHandler {
         List<String> allowed = List.of(
                 "application/pdf",
                 "image/png",
-                "image/jpeg"
+            "image/jpeg",
+            // some clients may send non-standard 'image/jpg'
+            "image/jpg"
         );
 
         if (!allowed.contains(file.getContentType())) {

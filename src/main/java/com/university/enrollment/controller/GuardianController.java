@@ -18,10 +18,12 @@ import com.university.enrollment.dto.GuardianRequestDTO;
 import com.university.enrollment.dto.GuardianResponseDTO;
 import com.university.enrollment.service.GuardianService;
 
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 
 @RequiredArgsConstructor
 @RestController
+@Transactional
 @RequestMapping("/api/students/{studentId}/guardians")
 public class GuardianController {
 

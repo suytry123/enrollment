@@ -15,11 +15,13 @@ import com.university.enrollment.dto.HighSchoolQualificationRequest;
 import com.university.enrollment.dto.HighSchoolQualificationResponse;
 import com.university.enrollment.service.HighSchoolQualificationService;
 
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 
 @RestController
 @RequestMapping("/api/highschool")
 @RequiredArgsConstructor
+@Transactional
 public class HighSchoolQualificationController {
 
     private final HighSchoolQualificationService service;

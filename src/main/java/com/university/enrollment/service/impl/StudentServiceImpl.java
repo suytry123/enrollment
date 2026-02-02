@@ -81,8 +81,9 @@ public class StudentServiceImpl implements StudentService{
 		Student student = studentRepository.findByEmail(username)
 			.orElseThrow(() -> new ResourceNotFoundException("Student", username));
 
-		AuthUser authUser = AuthUser.builder().
-				username(student.getEmail())
+		AuthUser authUser = AuthUser.builder()
+				.studentId(student.getId())
+				.username(student.getEmail())
 				.password(student.getPassword())
 				.authorities(getAuthorities(student.getRoles()))
 				.accountNonExpired(student.isAccountNonExpired())
