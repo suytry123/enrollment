@@ -61,8 +61,9 @@ public class PersonalInfoServiceImpl implements PersonalInfoService{
 		}
 		
 		String filename = photo.getOriginalFilename();
-		if(filename == null || !filename.toLowerCase().endsWith(".png")) {
-			throw new IllegalArgumentException("Only PNG files are allowed");
+		String lowerFilename = filename != null ? filename.toLowerCase() : "";
+		if(filename == null || (!lowerFilename.endsWith(".png") && !lowerFilename.endsWith(".jpg") && !lowerFilename.endsWith(".jpeg"))) {
+			throw new IllegalArgumentException("Only PNG, JPG files are allowed");
 		}
 		
 		PersonalInfo info = infoRepository.findByStudentId(studentId)
